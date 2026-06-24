@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>AI/ML Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=10" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Particle Canvas Background -->
+  <canvas id="particles"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">Aishwarya Yadawad</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Aishwarya Yadawad</h1>
+      <div class="hero-title">
+        <span class="typing-text" id="typingText"></span><span class="cursor">|</span>
+      </div>
+      <p class="hero-bio">
+        Aspiring AI/ML Engineer with a strong foundation in machine learning, data science,
+        and intelligent systems development. A proud graduate of
+        <span class="highlight">Acharya Institute of Technology</span>, thriving at the
+        intersection of data and real-world problem-solving.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aishwarya-yadawad-582a6a2a6/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" aria-label="Kaggle"><i class="fab fa-kaggle"></i></a>
+        <a href="mailto:aishwaryayadawad8@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Lady Avatar -->
+      <div class="avatar-wrapper">
+        <div class="avatar-glow"></div>
+        <svg class="lady-avatar" id="ladyAvatar" viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Holographic ring -->
+          <ellipse cx="110" cy="360" rx="70" ry="12" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.6"/>
+          <defs>
+            <radialGradient id="skinGrad" cx="50%" cy="40%">
+              <stop offset="0%" stop-color="#f5c5a3"/>
+              <stop offset="100%" stop-color="#e8956d"/>
+            </radialGradient>
+            <linearGradient id="dressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6c63ff"/>
+              <stop offset="100%" stop-color="#00d4ff"/>
+            </linearGradient>
+            <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1a0a00"/>
+              <stop offset="100%" stop-color="#3d1a00"/>
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6c63ff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#6c63ff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Body / Dress -->
+          <path d="M60 220 Q55 310 50 360 L170 360 Q165 310 160 220 Q135 240 110 240 Q85 240 60 220Z" fill="url(#dressGrad)" opacity="0.95"/>
+          <!-- Dress shine -->
+          <path d="M80 225 Q78 280 76 340" stroke="rgba(255,255,255,0.2)" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+          <!-- Neck -->
+          <rect x="100" y="170" width="20" height="30" rx="10" fill="url(#skinGrad)"/>
+
+          <!-- Shoulders / Arms -->
+          <path d="M60 220 Q30 200 25 250 Q22 280 35 290 Q50 270 65 255Z" fill="url(#skinGrad)"/>
+          <path d="M160 220 Q190 200 195 250 Q198 280 185 290 Q170 270 155 255Z" fill="url(#skinGrad)"/>
+
+          <!-- Head -->
+          <ellipse cx="110" cy="130" rx="52" ry="58" fill="url(#skinGrad)"/>
+
+          <!-- Hair back -->
+          <ellipse cx="110" cy="110" rx="54" ry="50" fill="url(#hairGrad)"/>
+          <!-- Hair top -->
+          <path d="M58 115 Q60 60 110 55 Q160 60 162 115 Q145 85 110 82 Q75 85 58 115Z" fill="url(#hairGrad)"/>
+          <!-- Hair sides flowing -->
+          <path d="M58 115 Q40 150 45 200 Q55 185 65 170 Q62 145 65 125Z" fill="url(#hairGrad)"/>
+          <path d="M162 115 Q180 150 175 200 Q165 185 155 170 Q158 145 155 125Z" fill="url(#hairGrad)"/>
+          <!-- Hair highlight -->
+          <path d="M85 65 Q100 58 115 62" stroke="rgba(255,255,255,0.15)" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+          <!-- Face - Eyes -->
+          <g id="eyes">
+            <ellipse cx="92" cy="128" rx="8" ry="9" fill="#fff"/>
+            <ellipse cx="128" cy="128" rx="8" ry="9" fill="#fff"/>
+            <ellipse cx="93" cy="129" rx="5" ry="5.5" fill="#3d2b1f"/>
+            <ellipse cx="129" cy="129" rx="5" ry="5.5" fill="#3d2b1f"/>
+            <ellipse cx="94" cy="127" rx="2" ry="2" fill="#1a0a00"/>
+            <ellipse cx="130" cy="127" rx="2" ry="2" fill="#1a0a00"/>
+            <!-- Eye shine -->
+            <circle cx="96" cy="126" r="1.5" fill="white"/>
+            <circle cx="132" cy="126" r="1.5" fill="white"/>
+            <!-- Eyelashes top -->
+            <path d="M85 121 Q92 117 99 121" stroke="#1a0a00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M121 121 Q128 117 135 121" stroke="#1a0a00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- Eyebrows -->
+          <path d="M84 118 Q92 113 100 116" stroke="#3d2b1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M120 116 Q128 113 136 118" stroke="#3d2b1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Nose -->
+          <path d="M107 135 Q105 148 108 152 Q110 154 112 152 Q115 148 113 135" stroke="#d4956a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+
+          <!-- Mouth -->
+          <g id="mouth">
+            <path id="mouthPath" d="M97 163 Q110 172 123 163" stroke="#c0605a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M97 163 Q110 168 123 163" stroke="none" fill="#e8857f" opacity="0.5"/>
+          </g>
+
+          <!-- Cheeks blush -->
+          <ellipse cx="80" cy="148" rx="12" ry="7" fill="#ff9a9a" opacity="0.25"/>
+          <ellipse cx="140" cy="148" rx="12" ry="7" fill="#ff9a9a" opacity="0.25"/>
+
+          <!-- Earrings -->
+          <circle cx="58" cy="145" r="4" fill="url(#dressGrad)" filter="url(#glow)"/>
+          <circle cx="162" cy="145" r="4" fill="url(#dressGrad)" filter="url(#glow)"/>
+
+          <!-- Tech glasses (stylish) -->
+          <rect x="82" y="122" width="18" height="14" rx="5" fill="none" stroke="url(#dressGrad)" stroke-width="1.5" opacity="0.7"/>
+          <rect x="120" y="122" width="18" height="14" rx="5" fill="none" stroke="url(#dressGrad)" stroke-width="1.5" opacity="0.7"/>
+          <line x1="100" y1="128" x2="120" y2="128" stroke="url(#dressGrad)" stroke-width="1.5" opacity="0.7"/>
+
+          <!-- Floating data orbs -->
+          <circle class="orb" cx="30" cy="140" r="6" fill="#6c63ff" opacity="0.7" filter="url(#glow)">
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="orb" cx="190" cy="120" r="5" fill="#00d4ff" opacity="0.7" filter="url(#glow)">
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="orb" cx="185" cy="280" r="4" fill="#00ff88" opacity="0.6" filter="url(#glow)">
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+
+        <!-- Speech bubble -->
+        <div class="speech-bubble" id="speechBubble">
+          <span id="bubbleText">Click me to hear my intro!</span>
+        </div>
+
+        <!-- Speak button -->
+        <button class="speak-btn" id="speakBtn" aria-label="Play voice intro">
+          <i class="fas fa-volume-up" id="speakIcon"></i>
+          <span>Hear My Intro</span>
+        </button>
+
+        <!-- Sound wave bars (shown while speaking) -->
+        <div class="sound-wave" id="soundWave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">About <span class="highlight">Me</span></h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a passionate <strong>AI/ML Engineer in the making</strong>, currently at
+            Acharya Institute of Technology. I thrive at the intersection of data and
+            real-world problem-solving — from building predictive models to designing
+            end-to-end AI pipelines.
+          </p>
+          <p>
+            I'm passionate about leveraging cutting-edge technologies to create impactful
+            solutions and am actively seeking opportunities to contribute to innovative
+            teams in the AI/ML space.
+          </p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-number">10+</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">5+</span>
+              <span class="stat-label">Certifications</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">3+</span>
+              <span class="stat-label">Years Learning</span>
+            </div>
+          </div>
+          <a href="resume.pdf" class="btn btn-primary" download>
+            <i class="fas fa-download"></i> Download Resume
+          </a>
+        </div>
+        <div class="about-card">
+          <div class="about-photo-wrapper">
+            <img src="image.jpeg" alt="Aishwarya Yadawad" class="about-photo" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <h2 class="section-title">Technical <span class="highlight">Skills</span></h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-category">
+          <h3><i class="fas fa-brain"></i> ML / AI</h3>
+          <div class="skill-tags">
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Keras</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">LightGBM</span>
+            <span class="tag">Hugging Face</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Languages</h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-chart-bar"></i> Data Science</h3>
+          <div class="skill-tags">
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">Plotly</span>
+            <span class="tag">Jupyter</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-cloud"></i> Tools & Cloud</h3>
+          <div class="skill-tags">
+            <span class="tag">AWS</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git</span>
+            <span class="tag">MLflow</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Streamlit</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="skill-bars">
+        <h3 class="bars-title">Core Proficiency</h3>
+        <div class="bar-item">
+          <div class="bar-label"><span>Machine Learning</span><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Python</span><span>92%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Deep Learning</span><span>80%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Data Analysis</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>NLP</span><span>75%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Electricity Consumption Forecasting using LSTM</h3>
+          <p>Deep learning model using LSTM networks to forecast electricity consumption patterns. Built an end-to-end pipeline from data preprocessing to deployment with interactive visualizations.</p>
+          <div class="project-tags">
+            <span>Python</span><span>LSTM</span><span>TensorFlow</span><span>Time-Series</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+            <a href="https://energy-consumptionnn.onrender.com" target="_blank" rel="noopener" id="energyDemoLink"><i class="fas fa-external-link-alt"></i> Demo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="featured-badge" style="display:none"></div>
+          <div class="project-icon"><i class="fas fa-comments"></i></div>
+          <h3>Sentiment Analysis Engine</h3>
+          <p>NLP-powered sentiment analysis tool using BERT fine-tuning on domain-specific data. Processes 10k+ reviews with real-time insights dashboard.</p>
+          <div class="project-tags">
+            <span>PyTorch</span><span>Hugging Face</span><span>Streamlit</span><span>NLP</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+            <a href="https://energy-z9yp.onrender.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Demo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Stock Price Forecasting</h3>
+          <p>Time-series forecasting using LSTM networks to predict stock trends. Includes feature engineering, backtesting, and interactive visualization.</p>
+          <div class="project-tags">
+            <span>TensorFlow</span><span>LSTM</span><span>Pandas</span><span>Plotly</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+            <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-eye"></i></div>
+          <h3>Object Detection Pipeline</h3>
+          <p>Real-time object detection using YOLOv8 fine-tuned on a custom dataset. Deployed as a web app with live webcam feed support.</p>
+          <div class="project-tags">
+            <span>YOLOv8</span><span>OpenCV</span><span>FastAPI</span><span>Computer Vision</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+            <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-robot"></i></div>
+          <h3>RAG Chatbot</h3>
+          <p>Retrieval-Augmented Generation chatbot using LangChain and a vector database. Answers domain-specific questions from uploaded documents.</p>
+          <div class="project-tags">
+            <span>LangChain</span><span>LLM</span><span>FAISS</span><span>Streamlit</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+            <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-database"></i></div>
+          <h3>Customer Churn Prediction</h3>
+          <p>Predictive model identifying at-risk customers using XGBoost and SHAP explainability. Business dashboard for decision-making insights.</p>
+          <div class="project-tags">
+            <span>XGBoost</span><span>SHAP</span><span>Pandas</span><span>Tableau</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+            <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience / Education -->
+  <section class="section section-dark" id="experience">
+    <div class="container">
+      <h2 class="section-title">Education & <span class="highlight">Experience</span></h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023 – 2026</span>
+            <h3>AI/ML Engineering Student</h3>
+            <h4>Acharya Institute of Technology</h4>
+            <p>Pursuing Bachelor's degree in Artificial Intelligence and Machine Learning. Focusing on data science, predictive modeling, and building intelligent systems. Actively working on projects involving energy consumption prediction and other real-world applications.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2020 – 2023</span>
+            <h3>Diploma in Computer Science and Engineering</h3>
+            <h4>KLE Polytechnic College, Mahalingpur</h4>
+            <p>Completed Diploma in Computer Science and Engineering with CGPA 7.65. Gained foundational knowledge in programming, software development, and computer systems. Built strong technical skills that led to pursuing AI/ML engineering.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Internship</span>
+            <h3>Data Analyst Intern</h3>
+            <h4>Inventeron Technologies</h4>
+            <ul style="color:var(--text-muted);font-size:0.88rem;line-height:1.8;padding-left:1.2rem;margin-top:0.4rem;">
+              <li>Assisted in data collection, cleaning, transformation, and analysis using Python and SQL.</li>
+              <li>Worked with datasets to identify trends and actionable insights.</li>
+              <li>Developed Power BI dashboards and reports.</li>
+              <li>Performed exploratory data analysis (EDA).</li>
+              <li>Collaborated with team members on analytical projects.</li>
+            </ul>
+          </div>
+        </div>
+
+
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+
+      <p class="contact-sub">Open to internships, research collaborations, and full-time AI/ML roles.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>aishwaryayadawad8@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-linkedin"></i>
+            <span><a href="https://www.linkedin.com/in/aishwarya-yadawad-582a6a2a6/" target="_blank" style="color:inherit;text-decoration:none;">linkedin.com/in/aishwarya-yadawad</a></span>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-github"></i>
+            <span><a href="https://github.com/aishwaryayadawad8-sudo" target="_blank" style="color:inherit;text-decoration:none;">github.com/aishwaryayadawad8-sudo</a></span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Bengaluru, Karnataka</span>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <input type="text" placeholder="Subject" />
+          <textarea placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Aishwarya Yadawad &nbsp;|&nbsp; Aspiring AI/ML Engineer</p>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+  <script>
+    // ===== RENDER KEEP-ALIVE =====
+    const RENDER_URL = 'https://energy-consumptionnn.onrender.com';
+
+    // Wake up both Render servers on page load
+    function pingServer() {
+      fetch('https://energy-consumptionnn.onrender.com', { mode: 'no-cors' }).catch(() => {});
+      fetch('https://energy-z9yp.onrender.com', { mode: 'no-cors' }).catch(() => {});
+    }
+    pingServer();
+    // Keep pinging every 14 minutes so it never cold-starts
+    setInterval(pingServer, 14 * 60 * 1000);
+
+    // ===== DEMO LOADING OVERLAY =====
+    document.addEventListener('DOMContentLoaded', () => {
+      // Create overlay
+      const overlay = document.createElement('div');
+      overlay.id = 'demoOverlay';
+      overlay.innerHTML = `
+        <div class="demo-box">
+          <div class="demo-spinner"></div>
+          <p class="demo-title">Waking up the server...</p>
+          <p class="demo-sub">Render free tier takes ~30s on first load.</p>
+          <div class="demo-bar-track"><div class="demo-bar-fill" id="demoBarFill"></div></div>
+          <a href="${RENDER_URL}" target="_blank" rel="noopener" id="demoDirectLink" class="demo-open-btn">
+            <i class="fas fa-external-link-alt"></i> Open Demo Now
+          </a>
+          <button onclick="document.getElementById('demoOverlay').style.display='none'" class="demo-close">✕ Close</button>
+        </div>`;
+      document.body.appendChild(overlay);
+
+      // Style the overlay
+      const style = document.createElement('style');
+      style.textContent = `
+        #demoOverlay {
+          display: none; position: fixed; inset: 0;
+          background: rgba(10,14,26,0.92); backdrop-filter: blur(8px);
+          z-index: 9999; align-items: center; justify-content: center;
+        }
+        #demoOverlay.show { display: flex; }
+        .demo-box {
+          background: #141d35; border: 1px solid #6c63ff;
+          border-radius: 16px; padding: 2.5rem 2rem;
+          text-align: center; max-width: 360px; width: 90%;
+          box-shadow: 0 0 40px rgba(108,99,255,0.3);
+        }
+        .demo-spinner {
+          width: 48px; height: 48px; border-radius: 50%;
+          border: 4px solid #1a2540;
+          border-top-color: #6c63ff;
+          animation: spin 0.9s linear infinite;
+          margin: 0 auto 1.2rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .demo-title { color: #e2e8f0; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; }
+        .demo-sub   { color: #8892a4; font-size: 0.82rem; margin-bottom: 1.2rem; }
+        .demo-bar-track {
+          height: 6px; background: #1a2540; border-radius: 10px;
+          overflow: hidden; margin-bottom: 1.5rem;
+        }
+        .demo-bar-fill {
+          height: 100%; width: 0%;
+          background: linear-gradient(90deg, #6c63ff, #00d4ff);
+          border-radius: 10px;
+          transition: width 0.4s ease;
+        }
+        .demo-open-btn {
+          display: inline-flex; align-items: center; gap: 0.5rem;
+          padding: 0.65rem 1.5rem;
+          background: linear-gradient(135deg, #6c63ff, #00d4ff);
+          color: #fff; border-radius: 8px; text-decoration: none;
+          font-size: 0.88rem; font-weight: 600; margin-bottom: 0.75rem;
+          transition: transform 0.2s;
+        }
+        .demo-open-btn:hover { transform: translateY(-2px); }
+        .demo-close {
+          display: block; background: none; border: none;
+          color: #8892a4; font-size: 0.8rem; cursor: pointer;
+          margin-top: 0.5rem; font-family: inherit;
+        }
+        .demo-close:hover { color: #e2e8f0; }
+      `;
+      document.head.appendChild(style);
+
+      // Intercept demo link click
+      const demoLink = document.getElementById('energyDemoLink');
+      if (demoLink) {
+        demoLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          overlay.classList.add('show');
+          // Animate progress bar over 35 seconds
+          let pct = 0;
+          const bar = document.getElementById('demoBarFill');
+          const interval = setInterval(() => {
+            pct = Math.min(pct + (100 / 87), 100); // ~35s to reach 100%
+            bar.style.width = pct + '%';
+            if (pct >= 100) clearInterval(interval);
+          }, 400);
+          // Auto-open after 3s (server was pre-pinged on load)
+          setTimeout(() => {
+            window.open(RENDER_URL, '_blank');
+            setTimeout(() => { overlay.classList.remove('show'); bar.style.width = '0%'; }, 2000);
+          }, 3000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
